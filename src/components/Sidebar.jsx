@@ -1,40 +1,37 @@
 
 import React from 'react'
+import { NavLink } from 'react-router-dom'
 
 const Sidebar = () => {
-  return (
-    <div className="bg-white w-full sm:w-60 sm:min-h-screen shadow-md p-4 sm:p-5">
+    return (
+        <div>
+            <div className="w-full sm:w-59 bg-gray-200 p-5 flex flex-col">
 
-      <h2 className="text-lg font-bold mb-4 sm:mb-6">
-        Menu
-      </h2>
+                <h2 className="font-bold">Menu</h2>
 
-      <ul className="flex flex-wrap gap-4 sm:flex-col sm:gap-0 sm:space-y-5">
+                <NavLink to="/" className={({ isActive }) => isActive ? "mt-3 text-purple-600 font-bold" : "mt-3"}>
+                    Dashboard
+                </NavLink>
 
-        <li className="text-purple-600 font-semibold cursor-pointer">
-          Dashboard
-        </li>
+                <NavLink to="/library" className={({ isActive }) => isActive ? "mt-3 text-purple-600 font-bold" : "mt-3"}>
+                    My Library
+                </NavLink>
 
-        <li className="text-gray-600 cursor-pointer">
-          My Library
-        </li>
+                <NavLink to="/ai-assistant" className={({ isActive }) => isActive ? "mt-3 text-purple-600 font-bold" : "mt-3"}>
+                    AI Assistant
+                </NavLink>
 
-        <li className="text-gray-600 cursor-pointer">
-          AI Assistant
-        </li>
+                <NavLink to="/notes" className={({ isActive }) => isActive ? "mt-3 text-purple-600 font-bold" : "mt-3"}>
+                    Notes
+                </NavLink>
 
-        <li className="text-gray-600 cursor-pointer">
-          Notes
-        </li>
+                <NavLink to="/tasks" className={({ isActive }) => isActive ? "mt-3 text-purple-600 font-bold" : "mt-3"}>
+                    Tasks
+                </NavLink>
 
-        <li className="text-gray-600 cursor-pointer">
-          Tasks
-        </li>
-
-      </ul>
-
-    </div>
-  )
+            </div>
+        </div>
+    )
 }
 
 export default Sidebar
